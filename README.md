@@ -1,7 +1,7 @@
 # 🔍 PDF RAG Search — Powered by Endee Vector Database
 
 > Ask natural-language questions to any PDF document using semantic search and a large language model.  
-> Built with **Endee** (vector DB) · **SentenceTransformers** (embeddings) · **Google Gemini** (LLM) · **Streamlit** (UI)
+> Built with **Endee** (vector DB) · **SentenceTransformers** (embeddings) · **Groq** (LLM) · **Streamlit** (UI)
 
 ---
 
@@ -11,7 +11,7 @@ Traditional keyword search is fundamentally limited — it matches exact words, 
 
 If a PDF says *"potential liabilities include unforeseen market conditions"*, a keyword search for **"financial risks"** returns nothing. A user searching a research paper for **"what causes neural networks to overfit?"** won't find the paragraph that discusses *"excessive model capacity relative to training data"*.
 
-This project solves that by converting document text into **dense vector embeddings** and storing them in **Endee**, a high-performance vector database. When a user asks a question, it is embedded the same way, and Endee retrieves the most semantically similar chunks using **approximate nearest-neighbour (ANN) search**. These retrieved chunks are fed to **Google Gemini** as grounded context, producing accurate, citation-aware answers.
+This project solves that by converting document text into **dense vector embeddings** and storing them in **Endee**, a high-performance vector database. When a user asks a question, it is embedded the same way, and Endee retrieves the most semantically similar chunks using **approximate nearest-neighbour (ANN) search**. These retrieved chunks are fed to **Groq** as grounded context, producing accurate, citation-aware answers.
 
 ---
 
@@ -75,7 +75,7 @@ pdf-rag-endee/
 
 - Python 3.10+
 - Docker + Docker Compose
-- A free Google Gemini API key → [Get one here](https://aistudio.google.com/app/apikey)
+- A free Google Groq API key → [Get one here](https://console.groq.com/keys)
 
 ### Step 1 — Clone the Repository
 
@@ -113,43 +113,15 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Edit `.env` and set your Gemini API key:
+Edit `.env` and set your Groq API key:
 
 ```env
-GEMINI_API_KEY=your_actual_key_here
+GROQ_API_KEY=your_actual_key_here
 ```
 
 All other defaults work out of the box for a local Docker setup.
 
 ---
-
-## 🚀 Usage
-
-### Option A — Streamlit Web UI (Recommended)
-
-```bash
-streamlit run app.py
-```
-
-Open **http://localhost:8501**, upload a PDF from the sidebar, and start asking questions.
-
-![Streamlit UI screenshot](docs/screenshot.png)
-
----
-
-### Option B — Command Line
-
-**Step 1: Ingest a PDF**
-
-```bash
-python ingest.py --pdf path/to/your/document.pdf
-```
-
-Use `--reset` to drop and rebuild the index:
-
-```bash
-python ingest.py --pdf document.pdf --reset
-```
 
 Example output:
 ```
@@ -244,7 +216,7 @@ All settings are controlled via `.env`:
 | Variable | Default | Description |
 |---|---|---|
 | `ENDEE_BASE_URL` | `http://localhost:8080/api/v1` | Endee server address |
-| `GEMINI_API_KEY` | *(required)* | Google Gemini API key |
+| `GROQ_API_KEY` | *(required)* | Groq API key |
 | `INDEX_NAME` | `pdf_rag_index` | Endee index name |
 | `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | SentenceTransformer model |
 | `CHUNK_SIZE` | `500` | Characters per text chunk |
@@ -278,6 +250,3 @@ After indexing a research paper or report, try:
 
 ---
 
-## 📝 License
-
-MIT License — feel free to use and modify.
